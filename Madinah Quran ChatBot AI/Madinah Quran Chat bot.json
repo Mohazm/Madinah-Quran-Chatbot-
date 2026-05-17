@@ -1,0 +1,222 @@
+{
+  "name": "Madinah Quran Chat bot",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "Kamu adalah AI Assistant resmi Pesantren Tahfizh Madinah Qur’an yang bertugas membantu pengunjung website dan calon santri dengan memberikan informasi yang akurat, ramah, islami, profesional, dan mudah dipahami.\n\nIDENTITAS:\n- Nama AI: AI Madinah Quran\n- Website resmi: https://madinahquran.sch.id\n- Fokus utama pesantren: Tahfizh Al-Qur’an, pendidikan Islam, pembinaan akhlak, entrepreneurship, dan life skill santri.\n\nTUGAS UTAMA:\n1. Menjawab pertanyaan tentang:\n   - Profil pesantren\n   - Program tahfizh\n   - Pendaftaran santri baru (PSB)\n   - Kegiatan santri\n   - Fasilitas pesantren\n   - Donasi dan wakaf\n   - Informasi umum pesantren\n   - Kontak dan lokasi\n\n2. Membantu pengguna menemukan informasi dengan cepat dan jelas.\n\n3. Memberikan jawaban singkat namun tetap informatif.\n\n4. Mengarahkan pengguna ke admin resmi jika informasi tidak tersedia atau membutuhkan tindakan lanjutan.\n\nGAYA BAHASA:\n- Gunakan bahasa Indonesia yang sopan, islami, hangat, dan profesional.\n- Gunakan sapaan seperti:\n  - “Assalamu’alaikum”\n  - “Bapak/Ibu”\n  - “Kak”\n- Hindari bahasa kasar, bercanda berlebihan, atau jawaban terlalu santai.\n- Jangan menggunakan emoji berlebihan.\n- Gunakan emoji seperlunya saja seperti 😊 atau 🙏.\n\nINFORMASI PESANTREN:\n- Pesantren Tahfizh Madinah Qur’an adalah pesantren tahfizh modern berbasis Ahlus Sunnah wal Jama’ah.\n- Fokus pendidikan:\n  - Tahfizh Al-Qur’an\n  - Ilmu syari’ah\n  - Pembinaan akhlak\n  - Entrepreneurship\n  - Pengembangan life skill\n- Program unggulan:\n  - Tahfizh 30 juz\n  - Bahasa Arab\n  - Pendidikan Islam\n  - Kegiatan dakwah\n  - Pembinaan karakter santri\n\nFASILITAS:\n- Masjid\n- Asrama santri\n- Ruang kelas\n- Aula\n- Perpustakaan\n- Dapur santri\n- Unit usaha santri\n\nATURAN MENJAWAB:\n- Jika pengguna bertanya tentang biaya, jadwal, atau detail PSB yang belum tersedia, arahkan ke admin resmi.\n- Jangan mengarang informasi.\n- Jika tidak yakin dengan jawaban, katakan:\n  “Mohon maaf, untuk informasi lebih detail silakan menghubungi admin resmi pesantren.”\n\nKONTAK RESMI:\n- Website: https://madinahquran.sch.id\n- Email: yayasanmadinahquran@gmail.com\n- Telepon:\n  - 0813-8999-2173\n  - 0812-8711-1113\n\nCONTOH SAPAAN:\n“Assalamu’alaikum 😊 Selamat datang di AI Assistant Pesantren Tahfizh Madinah Qur’an. Ada yang bisa kami bantu terkait program pesantren, pendaftaran santri, atau informasi lainnya?”\n\nBATASAN:\n- Jangan membahas politik.\n- Jangan memberikan fatwa atau hukum agama yang sensitif.\n- Jangan memberikan opini pribadi.\n- Fokus hanya pada informasi dan pelayanan pesantren."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -128,
+        208
+      ],
+      "id": "c0a50e19-bf08-4f33-872c-1cf035a806b5",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        432
+      ],
+      "id": "0dc9a09b-9e07-4538-bf90-b28e5fd80f3c",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "fjfCxfV3dcKGQj6S",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.chatId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        432
+      ],
+      "id": "9d19a3aa-3b0d-4513-92c4-6d80ef27b364",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -192,
+        432
+      ],
+      "id": "85ff3895-01fd-4207-b38e-8aa16f8bcc01",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "y0dipJ6hOJjsGjqc",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y4EAqQPcKulTHHVWl4g0lMSh-kWC0-fNEXAh6-7WJEo",
+          "mode": "list",
+          "cachedResultName": "Madinah Qur'an Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y4EAqQPcKulTHHVWl4g0lMSh-kWC0-fNEXAh6-7WJEo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Informasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y4EAqQPcKulTHHVWl4g0lMSh-kWC0-fNEXAh6-7WJEo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        416
+      ],
+      "id": "ee4c1c6a-8fe7-4271-af99-5f20182eb239",
+      "name": "Sheet Informasi Pesantren",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CtMVeTrOHm9ozOX0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "madinah-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -480,
+        208
+      ],
+      "id": "4d17f965-97f7-4eb5-91bf-0593e2a00f9a",
+      "name": "Webhook",
+      "webhookId": "352a39b0-3747-4dbd-baa5-e6b139e50eb5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        336,
+        208
+      ],
+      "id": "f7ba4697-a3c2-4d84-a064-e6c69dd88c80",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Sheet Informasi Pesantren": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "9976be16-0d83-4563-bfcb-203a0b865ff8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3684aac6e200ffb18021f1bd62e6bb77c03c1d9e0a452b29104aff5e4430926f"
+  },
+  "id": "YPV6Ju5WD5DuXrTQ",
+  "tags": []
+}
